@@ -98,23 +98,32 @@
       border-radius:16px;
       border:1px solid #dbeafe;
       padding:14px;
-      cursor:pointer;
     }
-    .preview-visual{
-      height:210px;
+
+    /* responsive YouTube iframe */
+    .iframe-container{
+      position:relative;
+      width:100%;
+      padding-bottom:56.25%; /* 16:9 */
+      height:0;
+      overflow:hidden;
       border-radius:12px;
-      background:radial-gradient(circle at 20% 20%,#fff,#dbeafe);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:3rem;
-      margin-bottom:8px;
     }
+    .iframe-container iframe{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      border:0;
+    }
+
     .preview-info{
       display:grid;
       grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
       gap:10px;
       font-size:0.85rem;
+      margin-top:10px;
     }
     .preview-chip{
       padding:8px 9px;
@@ -265,13 +274,24 @@
 
       <div class="preview">
         <div class="preview-head">
-          <span style="font-weight:600;">House structure preview</span>
-          <button type="button" class="btn" onclick="open3DPreview()">View 3D inspiration</button>
+          <span style="font-weight:600;">Video guidance + quick facts</span>
         </div>
-        <div class="preview-main" onclick="open3DPreview()">
-          <div class="preview-visual" id="previewVisual">🏠</div>
-          <h3 id="previewTitle" style="font-size:1rem;margin-bottom:4px;">Loading...</h3>
-          <p id="previewDesc" style="font-size:0.9rem;color:#4b5563;margin-bottom:8px;"></p>
+        <div class="preview-main">
+          <div class="iframe-container">
+            <iframe
+              src="https://www.youtube.com/embed/mCeC1WrdEHI"
+              title="Home planning suggestions"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <h3 id="previewTitle" style="font-size:1rem;margin-top:10px;margin-bottom:4px;">
+            Loading house type...
+          </h3>
+          <p id="previewDesc" style="font-size:0.9rem;color:#4b5563;margin-bottom:8px;">
+          </p>
 
           <div class="preview-info">
             <div class="preview-chip">
@@ -317,6 +337,7 @@
     </p>
   </div>
 
+  <!-- Existing modal (kept in case you later re-use 3D images) -->
   <div id="modelModal" class="modal">
     <div class="modal-inner">
       <button class="modal-close" onclick="close3DPreview()">✕</button>
